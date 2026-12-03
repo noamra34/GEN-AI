@@ -1,0 +1,20 @@
+# Datasets
+data/raw/
+data/processed/
+data/synthetic/
+*.zip
+
+# Models
+*.pt
+*.pth
+*.safetensors
+runs/
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# API keys
+.env
+.env.*

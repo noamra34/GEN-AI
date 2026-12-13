@@ -1,0 +1,8 @@
+# Local data preparation, review and analysis scripts
+PyYAML
+Pillow
+numpy
+matplotlib
+
+# Colab training and generation (installed inside the notebooks):
+# ultralytics==8.4.226, torch, diffusers, transformers, accelerate

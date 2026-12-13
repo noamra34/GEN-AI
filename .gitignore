@@ -1,20 +1,56 @@
+# ==============================
+# WashLens - Git Ignore
+# ==============================
+
 # Datasets
 data/raw/
 data/processed/
 data/synthetic/
 *.zip
 
-# Models
+# Model weights and training runs
 *.pt
 *.pth
 *.safetensors
 runs/
 
-# Python
+# Python environment
 .venv/
+venv/
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
 
-# API keys
+# API keys and credentials
 .env
 .env.*
+
+# Local backups
+WashLens_removed_backup/
+
+# Temporary and system files
+*.tmp
+*.partial
+~$*
+Thumbs.db
+.DS_Store
+
+# Images pending licensing review
+reports/week9/baseline/examples/
+
+# Image-level data pending licensing review
+reports/week9/error_analysis/validation_ground_truth.csv
+reports/week9/error_analysis/validation_predictions.csv
+reports/week9/error_analysis/validation_error_analysis.csv
+reports/week9/error_analysis/image_prediction_counts.csv
+
+# Photographs and photo-bearing files (image rights not verified; repository is public)
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+
+# Private presentation versions that contain dataset images
+docs/*private*
+docs/*Midterm_EN.pptx
+docs/*Final_Revised*

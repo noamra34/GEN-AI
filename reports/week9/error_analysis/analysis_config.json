@@ -1,0 +1,9 @@
+{
+  "model": "/content/drive/MyDrive/WashLens/experiments/yolo11n_baseline_v1/weights/last.pt",
+  "split": "validation",
+  "confidence_threshold": 0.25,
+  "matching_iou_threshold": 0.5,
+  "nms_iou_threshold": 0.7,
+  "image_size": 640,
+  "ultralytics_version": "8.4.230"
+}

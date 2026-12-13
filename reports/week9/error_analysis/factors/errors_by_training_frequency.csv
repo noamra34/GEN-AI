@@ -1,0 +1,5 @@
+﻿group,total_objects,correct,classification_error,localization_error,localization_and_class_error,missed_object,correct_rate_pct,missed_rate_pct
+<30,71,0,47,0,0,24,0.0,33.8028
+30–99,279,14,116,0,0,149,5.0179,53.405
+100–499,1959,516,819,2,10,612,26.34,31.2404
+500+,9994,5589,1748,107,148,2402,55.9236,24.0344

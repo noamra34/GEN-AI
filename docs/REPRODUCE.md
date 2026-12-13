@@ -100,6 +100,8 @@ Upload `washlens_pilot_additions.zip` privately to `MyDrive/WashLens/datasets/`,
 3. Section 7: evaluate every `last.pt` on the same validation set.
 4. Section 8: comparison chart.
 
+The published notebook has its outputs removed. The guard cell after section 5 stops a run when you set `EXPECTED_ID` and the protocol differs; the training cell never overwrites an existing run folder.
+
 The settings, versions and file hashes of our runs are in `reports/week9/comparison/protocol.json`.
 
 Expected per finished run: `{'optimizer_updates': 4690, 'batches': 4690}`.
@@ -116,6 +118,8 @@ python src/data/analyze_source_diversity.py
 python src/data/analyze_error_factors.py
 python src/data/analyze_augmentation_strength.py
 python src/data/plot_semantic_review.py
+python src/analysis/analyze_comparison.py          # A-D per-class analysis and figures (published files are enough)
+python src/analysis/measure_change_intensity.py    # pixel change per method (needs local image data)
 ```
 
 Some of these need local data or review logs.

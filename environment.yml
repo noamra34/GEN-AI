@@ -27,4 +27,4 @@ dependencies:
       - pillow==12.2.0
       - pyyaml==6.0.4
       - matplotlib==3.10.8
-      - pandas
+      - pandas==3.0.2

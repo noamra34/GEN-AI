@@ -182,3 +182,7 @@ Some steps involve manual review, so a rerun will not reproduce the exact same s
 Dataset links are given for attribution. Image-level rights have not been verified, so this repository contains no dataset photographs, derived images, labels or model weights, and grants no rights to third-party material.
 
 Proposal slides: [PPTX](slides/proposal.pptx) · [PDF](slides/proposal.pdf) (public copy, dataset photographs withheld).
+
+## License
+
+Original source code: [AGPL-3.0](LICENSE). This does not grant any rights to third-party datasets, images or models; see [NOTICE.md](NOTICE.md).

@@ -5,7 +5,9 @@
 Deep Generative Models · Holon Institute of Technology (HIT) · Dr. Alexander Apartsin · 2026
 Team: Noam, Noa, Nadav
 
-**Status:** midterm work in progress. All comparison results are **preliminary validation results**, not test results. The central hypothesis is **not yet confirmed**.
+**Status:** midterm. The A–D pilot is complete on validation data (one seed): **diffusion textures did not improve detection**. This is not a test-set result and not evidence that diffusion augmentation is useless.
+
+**Week 9 presentation:** [PPTX](slides/week9_midterm.pptx) · [PDF](slides/week9_midterm.pdf) (public copy, dataset photographs withheld).
 
 ---
 
@@ -68,9 +70,10 @@ Direct diffusion inpainting of label images sometimes altered symbol details, wh
 
 1. A pretrained Stable Diffusion 1.5 Inpainting model (`stable-diffusion-v1-5/stable-diffusion-inpainting`, not trained by us) generates five 512×512 fabric textures (30 steps, guidance 7.5, seeds 123–127).
 2. Soft local masks are built from the existing boxes (8% padding).
-3. The texture is blended as `I_aug = clip(I × [1 + M × s × (T − 0.5)], 0, 255)` with `s` = 0.2 or 0.4.
-4. Image size and box coordinates are unchanged.
-5. Every candidate is reviewed manually.
+3. The texture is converted to grayscale, blurred and stretched between its 5th and 95th percentiles to give `T` in [0, 1].
+4. It is blended as `I_aug = clip(I × [1 + M × s × (T − 0.5)], 0, 255)` with `s` = 0.2 or 0.4.
+5. Image size and box coordinates are unchanged.
+6. Every candidate is reviewed manually.
 
 This changes local texture and shading only. It does not simulate geometric wrinkles.
 
@@ -109,18 +112,44 @@ YOLO11n, pretrained, 10 epochs, 640 px, batch 16, AdamW, lr 0.001, seed 42, Tesl
 |---:|---:|---:|---:|
 | 33.42% | 35.84% | 30.58% | 16.90% |
 
-## Controlled comparison: preliminary validation results (A, B and C)
+## Controlled comparison: validation results
 
-Same pretrained start, 10 epochs, seed 42, 7,497 training records, 4,690 optimizer updates, the fixed last epoch, same validation set.
+Same pretrained start, 10 epochs, seed 42, 7,497 training records, 4,690 optimizer updates, the same 1,738 validation images. Each `last.pt` was evaluated in one uniform pass.
 
 | Condition | Precision | Recall | mAP50 | mAP50–95 |
 |---|---:|---:|---:|---:|
-| A: matched baseline | 39.55% | 37.01% | 32.45% | 17.44% |
-| B: classical | 38.46% | 38.27% | 33.08% | 18.32% |
-| C: diffusion | 31.89% | 37.13% | 30.11% | 16.17% |
-| D: procedural | pending | pending | pending | pending |
+| A: matched baseline | 39.56% | 37.06% | 32.43% | 17.42% |
+| B: classical | 38.49% | 38.34% | 33.11% | **18.31%** |
+| C: diffusion texture | 32.21% | 36.50% | 30.18% | 16.14% |
+| D: procedural texture | 36.10% | 31.55% | 30.30% | 16.20% |
 
-Values are the epoch 10 training logs ([files](reports/week9/comparison/)); the uniform evaluation of `last.pt` is still to be run. These are single-seed validation results with 32 added records (0.43% of the base set). They do not show that any method is better. A0 and A are not directly comparable: among other differences, A0 used `nbs=64` and the comparison uses `nbs=16`.
+![Overall metrics of the four conditions](reports/week9/comparison/figures/overall_metrics.png)
+
+mAP50–95 differences: C − A = −1.28, C − B = −2.18, C − D = −0.07 percentage points.
+
+### What the per-class results say (post-hoc)
+
+| mAP50–95 over | A | B | C | D |
+|---|---:|---:|---:|---:|
+| all 47 classes with validation objects (official) | 17.4 | 18.3 | 16.1 | 16.2 |
+| 24 classes with at least 100 validation objects | 21.8 | 21.4 | 21.0 | 21.0 |
+| 12 classes with under 100 training objects | 6.8 | 10.4 | 3.8 | 5.9 |
+
+- Much of the headline gap comes from rare classes. `tumble_dry_no_heat` alone (30 validation objects) accounts for 0.62 of the 1.28 points between C and A.
+- C is higher than A in 22 classes, lower in 22 and equal in 3.
+- Classes that received no added objects moved about as much as classes that did (mean |C − A| 3.5 vs 3.8 points), which suggests, but does not prove, that much of the change is run-to-run variation.
+- Per-class AP does not show which symbols were confused; no confusion analysis has been run for A–D.
+
+![Per-class difference between diffusion and procedural textures](reports/week9/comparison/figures/per_class_C_minus_D.png)
+
+The subsets were chosen after seeing the results. Full tables and files: [reports/week9/comparison](reports/week9/comparison/).
+
+### Caveats on the comparison
+
+- One seed; 32 added records (0.43% of the base set) from 16 source images.
+- Change strength differs between methods: B changes the whole image (mean gray-level change 18.6 / 33.2 inside boxes), C and D only symbol areas (9.2 / 16.8 and 7.2 / 13.8).
+- Four of the five diffusion textures are nearly flat before normalization, so the stretched texture is mostly fine grain and streaks.
+- A0 and A are not directly comparable (`nbs` 64 vs 16, default augmentations on vs off).
 
 ## Error analysis of A0
 
@@ -145,6 +174,8 @@ The 30°C/40°C and low/medium iron confusions account for 640 classification er
 
 ## Related work
 
+Midterm summary of task, methods, results and limitations for these four studies is on slide 2 of the presentation.
+
 - Su & Wang (2024), [Large scale multimodal fashion care recognition](https://doi.org/10.1007/s00530-024-01461-2)
 - Cubuk et al. (2020), [RandAugment](https://arxiv.org/abs/1909.13719)
 - Chen et al., [GeoDiffusion](https://arxiv.org/abs/2306.04607)
@@ -154,6 +185,7 @@ The 30°C/40°C and low/medium iron confusions account for 640 classification er
 
 ```text
 src/data/     data audit, cleaning, splitting, augmentation, review and analysis scripts
+src/analysis/ post-hoc analysis of the A-D results
 notebooks/    Colab notebooks (outputs removed)
 reports/      aggregate charts and tables
 slides/       presentations (PPTX and PDF)
@@ -170,7 +202,7 @@ Some steps involve manual review, so a rerun will not reproduce the exact same s
 
 ## Limitations
 
-- Small pilot: 32 additions, one seed, 10 epochs.
+- Small pilot: 32 additions, one seed, 10 epochs, no hyperparameter tuning, one detector architecture.
 - Validation only; no independent real-world test set has been collected.
 - One reviewer; no inter-rater agreement.
 - Mild augmentation; no geometric distortion.
@@ -178,17 +210,26 @@ Some steps involve manual review, so a rerun will not reproduce the exact same s
 
 ## Next steps
 
-- [ ] Train D, evaluate all four conditions uniformly.
+- [ ] Repeat A–D with seeds 42, 43, 44 and report the spread.
+- [ ] Collect about 100 new physical labels as an independent test set (target, not yet collected).
 - [ ] Audit the taxonomy against ISO 3758:2023 and check near-duplicates (V2).
-- [ ] Harder, calibrated augmentation that keeps symbol meaning.
-- [ ] Collect about 100 physical labels for an independent test set (target, not yet collected).
-- [ ] Repeat with seeds 42, 43, 44 and report uncertainty.
+- [ ] Scale the additions, favour rare classes, use richer textures and match change strength across methods.
+- [ ] Try a larger input size and run confusion analysis for A–D.
+
+## Team and contributions
+
+Verified from project records:
+
+- **Noam:** manual semantic review of all 150 augmentation candidates, the C and D training runs, the data-status check and repository publishing.
+- **Noa, Nadav:** to be completed by the team members before the final submission.
+
+**AI assistance:** code, analysis, documentation and slides were prepared with help from AI tools. The team ran the experiments, reviewed the images and is responsible for the content.
 
 ## Data and licensing
 
 Dataset links are given for attribution. Image-level rights have not been verified, so this repository contains no dataset photographs, derived images, labels or model weights, and grants no rights to third-party material.
 
-Proposal slides: [PPTX](slides/proposal.pptx) · [PDF](slides/proposal.pdf) (public copy, dataset photographs withheld).
+Slides: proposal [PPTX](slides/proposal.pptx) · [PDF](slides/proposal.pdf), midterm [PPTX](slides/week9_midterm.pptx) · [PDF](slides/week9_midterm.pdf) (public copies, dataset photographs withheld).
 
 ## License
 

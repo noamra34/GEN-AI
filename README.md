@@ -117,7 +117,7 @@ Same pretrained start, 10 epochs, seed 42, 7,497 training records, 4,690 optimiz
 |---|---:|---:|---:|---:|
 | A: matched baseline | 39.55% | 37.01% | 32.45% | 17.44% |
 | B: classical | 38.46% | 38.27% | 33.08% | 18.32% |
-| C: diffusion | pending | pending | pending | pending |
+| C: diffusion | trained, evaluation pending | | | |
 | D: procedural | pending | pending | pending | pending |
 
 These are single-seed validation results with 32 added records (0.43% of the base set). They do not show that any method is better. A0 and A are not directly comparable: among other differences, A0 used `nbs=64` and the comparison uses `nbs=16`.

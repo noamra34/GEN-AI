@@ -137,19 +137,19 @@ mAP50–95 differences: C − A = −1.28, C − B = −2.18, C − D = −0.07 
 
 - Much of the headline gap comes from rare classes. `tumble_dry_no_heat` alone (30 validation objects) accounts for 0.62 of the 1.28 points between C and A.
 - C is higher than A in 22 classes, lower in 22 and equal in 3.
-- Classes that received no added objects moved about as much as classes that did (mean |C − A| 3.5 vs 3.8 points), which suggests, but does not prove, that much of the change is run-to-run variation.
+- Classes that received no added objects moved by a similar amount as classes that did (mean |C − A| 3.5 vs 3.8 points). This hints at, but does not show, run-to-run variation, which has not been measured.
 - Per-class AP does not show which symbols were confused; no confusion analysis has been run for A–D.
 
 ![Per-class difference between diffusion and procedural textures](reports/week9/comparison/figures/per_class_C_minus_D.png)
 
-The subsets were chosen after seeing the results. Full tables and files: [reports/week9/comparison](reports/week9/comparison/).
+This is an exploratory analysis: the subsets were chosen after seeing the results. 47 of the 49 classes are evaluated because `drip_dry_in_shade` and `DN_wet_clean` have no validation objects. The "weighted by validation objects" row in the CSV files is a diagnostic average, not the official mAP, and a small gap does not show that two conditions are equivalent. Full tables and files: [reports/week9/comparison](reports/week9/comparison/).
 
 ### Caveats on the comparison
 
 - One seed; 32 added records (0.43% of the base set) from 16 source images.
 - Change strength differs between methods: B changes the whole image (mean gray-level change 18.6 / 33.2 inside boxes), C and D only symbol areas (9.2 / 16.8 and 7.2 / 13.8).
-- Four of the five diffusion textures are nearly flat before normalization, so the stretched texture is mostly fine grain and streaks.
-- A0 and A are not directly comparable (`nbs` 64 vs 16, default augmentations on vs off).
+- Four of the five raw diffusion textures have low contrast (gray standard deviation 3–7% of the range, against 25% for the fifth). All are normalized before blending, so this does not mean the image change was weak (see the measured changes above). Whether texture content affected training was not tested.
+- A0 and A are not directly comparable (`nbs` 64 vs 16, 7,465 vs 7,497 records). YOLO detection augmentations were disabled in both.
 
 ## Error analysis of A0
 
@@ -210,20 +210,20 @@ Some steps involve manual review, so a rerun will not reproduce the exact same s
 
 ## Next steps
 
-- [ ] Repeat A–D with seeds 42, 43, 44 and report the spread.
-- [ ] Collect about 100 new physical labels as an independent test set (target, not yet collected).
+- [ ] Repeat the pilot A–D with seeds 43 and 44 to measure run-to-run variation.
+- [ ] Collect about 100 new physical labels as an independent test set, freeze it and keep it out of all tuning (target, not yet collected).
 - [ ] Audit the taxonomy against ISO 3758:2023 and check near-duplicates (V2).
-- [ ] Scale the additions, favour rare classes, use richer textures and match change strength across methods.
+- [ ] Scale the additions, favour rare classes, use richer textures, match change strength across methods, then **repeat A–D on the new data with seeds 42, 43, 44**.
 - [ ] Try a larger input size and run confusion analysis for A–D.
 
 ## Team and contributions
 
-Verified from project records:
+Contributions and future task ownership are **not yet confirmed by the team**.
 
-- **Noam:** manual semantic review of all 150 augmentation candidates, the C and D training runs, the data-status check and repository publishing.
-- **Noa, Nadav:** to be completed by the team members before the final submission.
+- **Noam** (recorded so far): manual semantic review of all 150 augmentation candidates, the C and D training runs, the data-status check and repository publishing.
+- **Noa, Nadav:** to be confirmed.
 
-**AI assistance:** code, analysis, documentation and slides were prepared with help from AI tools. The team ran the experiments, reviewed the images and is responsible for the content.
+**AI assistance:** code, analysis, documentation and slides were prepared with help from AI tools. The team is responsible for the content.
 
 ## Data and licensing
 

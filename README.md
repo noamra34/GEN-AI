@@ -157,15 +157,14 @@ src/data/     data audit, cleaning, splitting, augmentation, review and analysis
 notebooks/    Colab notebooks (outputs removed)
 reports/      aggregate charts and tables
 slides/       presentations (PPTX and PDF)
+visuals/      pipeline diagram and visual abstract
+docs/         reproduction guide
 data/         local only, not in git
 ```
 
-1. Download both datasets (YOLO format, v1) into `data/raw/formulae_v1/` and `data/raw/carescan_v1/`.
-2. `pip install -r requirements.txt`
-3. Run the scripts in `src/data/` from the project root: audit → label normalization → quality and duplicate checks → group split → `build_baseline_dataset.py` → `prepare_baseline_for_colab.py`.
-4. Baseline: `notebooks/WashLens_YOLO11_Baseline.ipynb`.
-5. Augmentation: `notebooks/WashLens_Synthetic_Generation.ipynb`, `prepare_classical_augmentation.py`, `prepare_nongenerative_textures.py`, the review tools, then `prepare_comparison_pilot.py --build`.
-6. Comparison: `notebooks/WashLens_Comparison_Pilot.ipynb`.
+Full steps, expected outputs and known issues: [docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+Environment: [environment.yml](environment.yml) (or `requirements.txt` for the local data scripts only). No API keys are needed ([.env.example](.env.example)).
 
 Some steps involve manual review, so a rerun will not reproduce the exact same selection. The review logs are kept locally. A full clean-environment reproduction has not been tested yet.
 
@@ -179,7 +178,7 @@ Some steps involve manual review, so a rerun will not reproduce the exact same s
 
 ## Next steps
 
-- [ ] Train C and D, evaluate all four conditions uniformly.
+- [ ] Train D, evaluate all four conditions uniformly.
 - [ ] Audit the taxonomy against ISO 3758:2023 and check near-duplicates (V2).
 - [ ] Harder, calibrated augmentation that keeps symbol meaning.
 - [ ] Collect about 100 physical labels for an independent test set (target, not yet collected).

@@ -1,0 +1,28 @@
+# Environment for reproducing WashLens.
+# Versions below were recorded in our own runs. This file was checked for package
+# resolution only; we have not rebuilt the experiments from it.
+#
+# Where the work actually ran:
+#   Training and generation: Google Colab, Tesla T4, Python 3.13.16, torch 2.14.1+cu130
+#   Data preparation and manual review: Windows 11, Python 3.14.0
+#     (numpy 2.4.4, Pillow 12.2.0, PyYAML 6.0.4, matplotlib 3.10.8, pandas 3.0.2)
+# The notebooks install their own packages in Colab. Use this file for a new machine.
+name: washlens
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - tk            # the manual review tools use Tkinter
+  - pip:
+      - ultralytics==8.4.226   # A0 baseline and A-D comparison (error analysis ran on 8.4.230)
+      - torch==2.14.1          # Colab build was +cu130; pick the build that matches your GPU
+      - diffusers==0.43.0      # texture generation
+      - transformers==5.24.0
+      - accelerate==1.16.0
+      - safetensors
+      - numpy==2.4.4
+      - pillow==12.2.0
+      - pyyaml==6.0.4
+      - matplotlib==3.10.8
+      - pandas

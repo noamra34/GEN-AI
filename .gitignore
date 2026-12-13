@@ -24,6 +24,7 @@ __pycache__/
 # API keys and credentials
 .env
 .env.*
+!.env.example
 
 # Local backups
 WashLens_removed_backup/

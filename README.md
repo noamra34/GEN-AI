@@ -5,7 +5,7 @@
 Deep Generative Models · Holon Institute of Technology (HIT) · Dr. Alexander Apartsin · 2026
 Team: Noam, Noa, Nadav
 
-**Status:** midterm work in progress. The central hypothesis is **not yet confirmed**.
+**Status:** midterm work in progress. All comparison results are **preliminary validation results**, not test results. The central hypothesis is **not yet confirmed**.
 
 ---
 
@@ -101,7 +101,7 @@ YOLO11n, pretrained, 10 epochs, 640 px, batch 16, AdamW, lr 0.001, seed 42, Tesl
 |---:|---:|---:|---:|
 | 33.42% | 35.84% | 30.58% | 16.90% |
 
-## Controlled comparison (partial)
+## Controlled comparison: preliminary validation results (A and B)
 
 Same pretrained start, 10 epochs, seed 42, 7,497 training records, 4,690 optimizer updates, `last.pt`, same validation set.
 
@@ -148,7 +148,7 @@ The 30°C/40°C and low/medium iron confusions account for 640 classification er
 src/data/     data audit, cleaning, splitting, augmentation, review and analysis scripts
 notebooks/    Colab notebooks (outputs removed)
 reports/      aggregate charts and tables
-docs/         presentations
+slides/       presentations (PPTX and PDF)
 data/         local only, not in git
 ```
 
@@ -180,3 +180,5 @@ Some steps involve manual review, so a rerun will not reproduce the exact same s
 ## Data and licensing
 
 Dataset links are given for attribution. Image-level rights have not been verified, so this repository contains no dataset photographs, derived images, labels or model weights, and grants no rights to third-party material.
+
+Proposal slides: [PPTX](slides/proposal.pptx) · [PDF](slides/proposal.pdf) (public copy, dataset photographs withheld).

@@ -3,7 +3,9 @@
 # resolution only; we have not rebuilt the experiments from it.
 #
 # Where the work actually ran:
-#   Training and generation: Google Colab, Tesla T4, Python 3.13.16, torch 2.14.1+cu130
+#   Training and generation: Google Colab, Tesla T4, torch 2.14.1+cu130
+#     (Python 3.13.16 for the baseline, 3.13.18 for the A-D comparison,
+#      see reports/week9/comparison/protocol.json)
 #   Data preparation and manual review: Windows 11, Python 3.14.0
 #     (numpy 2.4.4, Pillow 12.2.0, PyYAML 6.0.4, matplotlib 3.10.8, pandas 3.0.2)
 # The notebooks install their own packages in Colab. Use this file for a new machine.

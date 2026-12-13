@@ -109,18 +109,18 @@ YOLO11n, pretrained, 10 epochs, 640 px, batch 16, AdamW, lr 0.001, seed 42, Tesl
 |---:|---:|---:|---:|
 | 33.42% | 35.84% | 30.58% | 16.90% |
 
-## Controlled comparison: preliminary validation results (A and B)
+## Controlled comparison: preliminary validation results (A, B and C)
 
-Same pretrained start, 10 epochs, seed 42, 7,497 training records, 4,690 optimizer updates, `last.pt`, same validation set.
+Same pretrained start, 10 epochs, seed 42, 7,497 training records, 4,690 optimizer updates, the fixed last epoch, same validation set.
 
 | Condition | Precision | Recall | mAP50 | mAP50–95 |
 |---|---:|---:|---:|---:|
 | A: matched baseline | 39.55% | 37.01% | 32.45% | 17.44% |
 | B: classical | 38.46% | 38.27% | 33.08% | 18.32% |
-| C: diffusion | trained, evaluation pending | | | |
+| C: diffusion | 31.89% | 37.13% | 30.11% | 16.17% |
 | D: procedural | pending | pending | pending | pending |
 
-These are single-seed validation results with 32 added records (0.43% of the base set). They do not show that any method is better. A0 and A are not directly comparable: among other differences, A0 used `nbs=64` and the comparison uses `nbs=16`.
+Values are the epoch 10 training logs ([files](reports/week9/comparison/)); the uniform evaluation of `last.pt` is still to be run. These are single-seed validation results with 32 added records (0.43% of the base set). They do not show that any method is better. A0 and A are not directly comparable: among other differences, A0 used `nbs=64` and the comparison uses `nbs=16`.
 
 ## Error analysis of A0
 

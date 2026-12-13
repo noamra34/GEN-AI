@@ -12,7 +12,7 @@ conda activate washlens
 ```
 
 For the local data scripts only, `pip install -r requirements.txt` is enough (plus `pandas`, and Tkinter for the review tools).
-Training and generation ran in Google Colab on a Tesla T4 (Python 3.13.16, torch 2.14.1+cu130).
+Training and generation ran in Google Colab on a Tesla T4 (torch 2.14.1+cu130; Python 3.13.16 for the baseline, 3.13.18 for the comparison).
 No API keys or environment variables are required (see `.env.example`).
 
 ## 1. Data
@@ -99,6 +99,8 @@ Upload `washlens_pilot_additions.zip` privately to `MyDrive/WashLens/datasets/`,
 2. Section 6: set `METHOD` to `A`, `B`, `C`, `D`, one at a time.
 3. Section 7: evaluate every `last.pt` on the same validation set.
 4. Section 8: comparison chart.
+
+The settings, versions and file hashes of our runs are in `reports/week9/comparison/protocol.json`.
 
 Expected per finished run: `{'optimizer_updates': 4690, 'batches': 4690}`.
 Outputs: `comparison_validation.csv`, `per_class_ap_validation.csv` per condition, `comparison_validation.png`.

@@ -9,6 +9,8 @@ Team: Noam, Noa, Nadav
 
 ---
 
+![Visual abstract: problem, data and research question, four training conditions, evaluation](visuals/visual_abstract.png)
+
 ## Motivation and task
 
 Care labels tell a user how to wash, bleach, dry, iron and professionally clean a garment. The symbols are small and look alike (30°C vs 40°C, one iron dot vs two, allowed vs crossed out), and real labels are faded, wrinkled or badly lit.
@@ -53,6 +55,12 @@ No source-group overlap was detected between splits under a filename and exact-d
 ![Training class distribution](reports/eda_v1/class_distribution.png)
 ![Bounding box sizes](reports/eda_v1/bbox_size_distribution.png)
 ![Source diversity](reports/eda_v1/source_diversity.png)
+
+## Pipeline
+
+![Implemented pipeline from public datasets to the four training conditions; dashed boxes are planned](visuals/pipeline.png)
+
+Editable source of both figures: [visuals/washlens_diagrams.pptx](visuals/washlens_diagrams.pptx).
 
 ## Generative method
 

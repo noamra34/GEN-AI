@@ -1,15 +1,22 @@
-# Controlled comparison pilot: preliminary validation results (partial)
+# Controlled comparison pilot: validation results
 
-Validation split of WashLens V1 (1,738 images), single seed (42). Training records per condition: 7,497.
+Validation split of WashLens V1 (1,738 images), single seed (42), 7,497 training records per condition.
 Experiment folder: `comparison_pilot_0202ae13a825` (the hash of `protocol.json`).
 
 | File | Content |
 |---|---|
 | `protocol.json` | settings, data and weight hashes, library versions, GPU |
-| `A/`, `B/`, `C/` | original `args.yaml`, `results.csv` and `exposure.json` of each run |
-| `partial_results_validation.csv` | epoch 10 rows of the three `results.csv` files |
+| `A/` … `D/` | `args.yaml`, `results.csv` (training log), `exposure.json`, `per_class_ap_validation.csv` |
+| `comparison_validation.csv`, `.png` | **final uniform evaluation of each `last.pt`** (use these numbers) |
+| `per_class_comparison.csv` | per-class AP for A–D with object counts and differences |
+| `subset_summary.csv`, `family_summary.csv` | post-hoc class subsets and the five symbol families |
+| `added_objects_per_class.csv` | objects per class in the 32 added variants (identical for B, C, D) |
+| `change_intensity.csv`, `change_by_diffusion_texture.csv` | how strongly each method changed pixels |
+| `class_counts.csv` | objects per class and split |
+| `figures/` | charts built from these files |
+| `partial_results_validation.csv` | superseded: epoch 10 log rows of A–C, kept for history |
 
-These are the metrics logged during training at epoch 10. The planned comparison is a separate, identical evaluation of each `last.pt`, which has not been run yet, so final values may differ slightly.
-Method D is pending. No independent test set has been evaluated.
+Regenerate the analysis from the repository root: `python src/analysis/analyze_comparison.py`.
+`measure_change_intensity.py` also needs the local image data, which is not published.
 
-Within a single run, mAP50-95 moves by about one point between late epochs, which is as large as the gaps between conditions. No method is shown to be better.
+Limits: one seed, validation only, 32 added records. Between late epochs mAP50-95 moves by about one point, as large as the gaps between conditions. No independent test set has been evaluated.

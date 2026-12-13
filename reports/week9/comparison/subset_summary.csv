@@ -1,0 +1,9 @@
+subset,classes,A,B,C,D
+all classes (official mAP50-95),47,17.418,18.314,16.136,16.205
+validation objects >= 30,38,20.222,19.945,19.058,18.251
+validation objects >= 100,24,21.829,21.396,21.024,20.952
+validation objects < 30,9,5.577,11.430,3.795,7.568
+training objects < 100,12,6.788,10.357,3.794,5.883
+training objects 100-499,19,17.019,17.036,15.251,14.727
+training objects >= 500,16,25.863,25.800,26.442,25.702
+weighted by validation objects,47,25.255,24.990,25.121,25.224

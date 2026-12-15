@@ -7,7 +7,7 @@ Team: Noam, Noa, Nadav
 
 **Status:** midterm. The A–D pilot is complete on validation data (one seed): **diffusion textures did not improve detection**. This is not a test-set result and not evidence that diffusion augmentation is useless.
 
-**Week 9 presentation:** [PPTX](slides/week9_midterm.pptx) · [PDF](slides/week9_midterm.pdf) (public copy, dataset photographs withheld).
+**Week 9 presentation:** [PPTX](slides/week9_midterm.pptx) · [PDF](slides/week9_midterm.pdf) (12 slides: 10 main and 2 backup; public copy, dataset photographs withheld).
 
 ---
 
